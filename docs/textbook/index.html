@@ -220,7 +220,7 @@ html:lang(en) .head h2{letter-spacing:-.025em}
           <p data-i="s1_n">에이전트 채팅창에 아래 한 줄을 그대로 붙여 넣으세요. 설치가 끝나면 새 채팅을 하나 여시면 돼요.</p>
           <div class="pc" data-copy>
             <div class="pc-top"><span class="pc-n" lang="en">PROMPT</span><button class="copy" type="button" data-i="copy">복사</button></div>
-            <pre class="pc-body" tabindex="0" data-i="p1">npx github:wonseokjung/connect-ai-writer install-skill 실행해 줘</pre>
+            <pre class="pc-body" tabindex="0" data-i="p1">npx --allow-git=root github:wonseokjung/connect-ai-writer install-skill 실행해 줘</pre>
           </div>
           <p class="note" data-i="s1_after">에이전트가 설치해도 되는지 ("Ok to proceed?") 물어보면 된다고 (<code>y</code>) 답하시면 돼요. 도구는 내 컴퓨터 사용자 폴더 안 <code>.connect-ai/connect-ai-writer</code> 에 한 번 깔리면 계속 그 자리에 있거든요.</p>
           <figure class="screen"><div class="frame"><img loading="lazy" src="../showcase/v02/install.jpg" width="1280" height="960" alt="install-skill 실행 화면" data-ia="a1"></div><figcaption><b>REAL OUTPUT</b><span data-i="c1">실제로 깔아 본 화면이에요. 스킬 파일이 같이 들어가요.</span></figcaption></figure>
@@ -301,7 +301,7 @@ html:lang(en) .head h2{letter-spacing:-.025em}
             <div class="pc-top"><span class="pc-n" lang="en">PROMPT 5-3 · WITH CONNECT-AI-MOTION</span><button class="copy" type="button" data-i="copy">복사</button></div>
             <pre class="pc-body" tabindex="0" data-i="p5b">방금 쓴 쓰레드 글로 모션그래픽 영상도 만들어 줘. 세로랑 가로 둘 다 (connect-ai-writer motion).</pre>
           </div>
-          <p class="note" data-i="s5_note">이건 우리 다른 AI 에이전트 connect-ai-motion 이 만들어요. 안 깔려 있으면 <code>npx github:wonseokjung/connect-ai-writer engines</code> 하면 받는 법이 나와요.</p>
+          <p class="note" data-i="s5_note">이건 우리 다른 AI 에이전트 connect-ai-motion 이 만들어요. 안 깔려 있으면 <code>npx --allow-git=root github:wonseokjung/connect-ai-writer engines</code> 하면 받는 법이 나와요.</p>
           <div class="pair">
             <figure class="screen"><div class="frame"><img loading="lazy" src="../showcase/v02/motion.jpg" width="1280" height="960" alt="모션그래픽 영상 장면들" data-ia="a5b"></div><figcaption><b>REAL OUTPUT</b><span data-i="c5b">앞에서 자료 조사해서 쓴 쓰레드 글로 만든 20초 예시 영상이에요. 84.6% 같은 숫자도 반올림 안 하고 84.6% 그대로 나와요.</span></figcaption></figure>
             <figure class="screen v916"><div class="frame"><video src="../showcase/v02/motion_9x16.mp4" poster="../showcase/v02/motion_9x16_poster.jpg" width="540" height="960" muted loop playsinline autoplay preload="metadata"></video><span class="chip">9:16</span></div></figure>
@@ -362,7 +362,7 @@ html:lang(en) .head h2{letter-spacing:-.025em}
         <div><dt data-i="q2">검사에서 숫자 때문에 막혀요</dt><dd data-i="a2t">출처에 없는 숫자거나, 같은 숫자인데 늘었다 줄었다가 출처랑 반대라서 그렇거든요. 규칙을 끄는 게 아니라 글을 고치셔야 돼요. "숫자마다 어디서 왔는지 보여 줘" 라고 하시면 다 보여 줘요. 이 검사는 숫자랑 인용, 그리고 늘었는지 줄었는지를 보는 거거든요. 문장 뜻이 다 맞는지는 마지막에 직접 한 번 읽어 주세요.</dd></div>
         <div><dt data-i="q3">트렌드에 구글 관심도가 비어 있어요</dt><dd data-i="a3t">짧은 시간에 여러 번 찾으면 구글이 잠깐 막을 때가 있거든요. 조금 있다가 다시 해 보세요. 그동안에도 자동완성, 위키백과 조회수 같은 나머지 트렌드 자료는 그대로 다 나와요.</dd></div>
         <div><dt data-i="q4">네이버가 작성 중인 글을 이어서 쓸지 물어봐요</dt><dd data-i="a4t">그건 여러분들 글이라서 에이전트가 아무것도 안 누르고, 편집 화면을 열어 둔 채로 멈춰요. Ego Lite에서 확인이나 취소를 직접 누르시고 다시 한번 시켜 보세요.</dd></div>
-        <div><dt data-i="q5">모션그래픽 영상이 안 만들어져요</dt><dd data-i="a5t">connect-ai-motion 이 깔려 있어야 돼요. <code>npx github:wonseokjung/connect-ai-writer engines</code> 로 확인해 보세요.</dd></div>
+        <div><dt data-i="q5">모션그래픽 영상이 안 만들어져요</dt><dd data-i="a5t">connect-ai-motion 이 깔려 있어야 돼요. <code>npx --allow-git=root github:wonseokjung/connect-ai-writer engines</code> 로 확인해 보세요.</dd></div>
       </dl>
     </div>
   </section>
@@ -423,7 +423,7 @@ html:lang(en) .head h2{letter-spacing:-.025em}
     prep_words: 'The terminal is the black window where you type commands; you do not need it, your agent types for you. No API key (a paid service key) is needed. The English words in the prompts (voice, research check) are name tags that help the agent find the right feature. No need to learn them; copy the prompts as they are.',
     copy: 'Copy', copied: 'Copied. Paste it to your agent.',
     s1_h: 'Bring in the AI writing agent', s1_n: 'Paste this line into your agent\'s chat. When the install is done, open a new chat.',
-    p1: 'Run npx github:wonseokjung/connect-ai-writer install-skill',
+    p1: 'Run npx --allow-git=root github:wonseokjung/connect-ai-writer install-skill',
     s1_after: 'If your agent asks whether it may install ("Ok to proceed?"), say yes (<code>y</code>). The tool is installed once in <code>.connect-ai/connect-ai-writer</code> inside your home folder and stays there.',
     a1: 'install-skill output', c1: 'A real install. The skill files come with it.',
     s1_demo: 'In the new chat, try the example once. No Chrome needed.',
@@ -450,7 +450,7 @@ html:lang(en) .head h2{letter-spacing:-.025em}
     s5_pics: 'The pictures are: sharp frames picked from your video, quote cards with your exact words, number cards from numbers in the source, captures of your own page, and pictures drawn in code. Never a made-up person, screen or number.',
     a5a: 'Posts and pictures from one video', c5a: 'Posts and pictures from one video, lesson 2 of my Visual Vibe Coding course. Every picture comes from that video.',
     p5b: 'Make a motion graphics video from the Threads post you just wrote, vertical and landscape (connect-ai-writer motion).',
-    s5_note: 'Our other AI agent, connect-ai-motion, makes this one. If it is not installed, <code>npx github:wonseokjung/connect-ai-writer engines</code> tells you how to get it.',
+    s5_note: 'Our other AI agent, connect-ai-motion, makes this one. If it is not installed, <code>npx --allow-git=root github:wonseokjung/connect-ai-writer engines</code> tells you how to get it.',
     a5b: 'Scenes of the motion video', c5b: 'A 20-second example video from the Threads post written from the research earlier. 84.6% shows as 84.6%, never rounded.',
     s6_h: 'Bonus (optional): a picture book for your kid', p6: 'Write a bedtime story for my kid. Age 7, loves dinosaurs. Make it a picture book, with a PDF.',
     s6_after: 'One scene per page, anything the words name is in the picture, and the last page comes back to the first scene instead of a lesson. The agent checks these picture-book rules itself. Pictures use code-made animals and things only, never people. The printable PDF needs Chrome; without Chrome you still get the picture book as a page you can open (book.html).',
@@ -467,7 +467,7 @@ html:lang(en) .head h2{letter-spacing:-.025em}
     q2: 'The check stops on a number', a2t: 'That number is not in the source, or it goes the other way (up vs down) from the source. Fix the words, not the rule. Say "show me where every number comes from". The check covers numbers, quotes and direction, not every meaning, so read it once yourself.',
     q3: 'Google interest is empty in trends', a3t: 'Google blocks for a while when you ask many times in a short time. Try again a bit later. Meanwhile the search suggestions and Wikipedia views still come in.',
     q4: 'Naver asks whether to continue an unfinished post', a4t: 'That is your post, so the agent presses nothing and leaves the editor open. Pick confirm or cancel yourself in Ego Lite, then ask again.',
-    q5: 'The motion video is not made', a5t: 'connect-ai-motion has to be installed. Check with <code>npx github:wonseokjung/connect-ai-writer engines</code>.',
+    q5: 'The motion video is not made', a5t: 'connect-ai-motion has to be installed. Check with <code>npx --allow-git=root github:wonseokjung/connect-ai-writer engines</code>.',
     h_hw: '<em>Assignment</em>',
     hw1: 'Make your voice sheet from one of your videos, pick one trending topic, and go from research all the way to a Naver blog draft. If you have kids, make them a picture book too.',
     hw2: 'When you are done, say to your agent "open index.html in the result folder you just made". Every platform\'s post and pictures open on one page. Look at four things: the search words at the front of the title, each platform\'s length, every number matching its source, and your own voice. Keep the one-picture summary (sheet.jpg) made in the result folder, and a screenshot of index.html.',

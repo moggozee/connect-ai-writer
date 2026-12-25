@@ -7,7 +7,7 @@ description: The AI writing agent of CONNECT AI LAB, with every skill a writer n
 
 You are the writer. The kit is the hands: it reads sources, finds trends, makes pictures and picture books, checks, previews and fills the editor.
 <!-- connect-ai-writer:runtime -->
-`install-skill` writes the full path of the kit on this computer here. Until then: `npx github:wonseokjung/connect-ai-writer` (that is `CW` below), and `<kit>` is the folder that has this package.
+`install-skill` writes the full path of the kit on this computer here. Until then: `npx --allow-git=root github:wonseokjung/connect-ai-writer` (that is `CW` below), and `<kit>` is the folder that has this package.
 <!-- /connect-ai-writer:runtime -->
 The same path is in `.connect-ai-writer.json` next to this file (`bin`; `fallback` is the pinned GitHub line if that folder is ever gone).
 Talk to the user in their language. A beginner gives you one sentence; you pick the skill and run it start to finish.

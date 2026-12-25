@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {KIT, KIT_NAME, VERSION} from '../lib/name.mjs';
+import {KIT, KIT_NAME, VERSION, RUN} from '../lib/name.mjs';
 import {banner, gold, dimmed} from '../lib/banner.mjs';
 
 process.removeAllListeners('warning');
@@ -43,7 +43,7 @@ function latestRun(dir) {
     const runs = fs.readdirSync(base).map((f) => path.join(base, f)).filter((f) => fs.existsSync(path.join(f, 'run.json'))).sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
     if (runs.length) return runs[0];
   }
-  throw new Error(`No run folder in ${d}. Start one: npx ${KIT_NAME} start <your video, .srt, notes or link>`);
+  throw new Error(`No run folder in ${d}. Start one: ${RUN} start <your video, .srt, notes or link>`);
 }
 
 function summary(r) {
@@ -69,24 +69,26 @@ function summary(r) {
 const HELP = `
   skills    research · trends · plan · write · story · humanize · check (fact-check) · repurpose
 
-  npx ${KIT_NAME} demo                       try it on the example notes (no video, no AI, no account; no Chrome needed)
-  npx ${KIT_NAME} start <source> --for threads,naver,x
+  ${KIT_NAME} below means: ${RUN}
+
+  ${KIT_NAME} demo                       try it on the example notes (no video, no AI, no account; no Chrome needed)
+  ${KIT_NAME} start <source> --for threads,naver,x
                                              read your source, make out/<date>_<name>/ with a brief and one post.md per platform
-  npx ${KIT_NAME} build [run]                post.md -> pictures, check, preview.html, post.txt (latest run if no folder)
-  npx ${KIT_NAME} check [run]                only the text checks, fast
-  npx ${KIT_NAME} brief [run] (--check)      the editorial brief: reader, purpose, claims to keep, what may be public, next action
-  npx ${KIT_NAME} post [run] --to threads    put the draft in the editor in your browser (a draft; add --publish to post it)
-  npx ${KIT_NAME} voice <your transcripts...> --out voice.md   a voice sheet from your own words
-  npx ${KIT_NAME} research "topic" [links or files...]   sources with dates + a fact sheet (research add | research check)
-  npx ${KIT_NAME} trends "words" ["more words"]           what people search and post now, with sources and dates
-  npx ${KIT_NAME} plan [run] (--score)        titles and first lines to choose from, scored
-  npx ${KIT_NAME} story "7살, 공룡, 잠자리 동화" --age 7   a picture book: story.md -> book.html, pages, PDF
-  npx ${KIT_NAME} humanize <file> [--after rewrite.md]  what sounds like an AI; with --after, checks numbers, quotes, names and up/down words were kept
-  npx ${KIT_NAME} check [run] --trace         where every number in your posts comes from (numbers, quotes and up/down words; not a meaning check)
-  npx ${KIT_NAME} motion [run] --from threads (--render)   a motion graphics video from the post, made by connect-ai-motion
-  npx ${KIT_NAME} engines                    our other AI agents it works with, found or not
-  npx ${KIT_NAME} install-skill              add the agent skill (Claude Code, Codex, Antigravity, Cursor)
-  npx ${KIT_NAME} platforms | themes | doctor
+  ${KIT_NAME} build [run]                post.md -> pictures, check, preview.html, post.txt (latest run if no folder)
+  ${KIT_NAME} check [run]                only the text checks, fast
+  ${KIT_NAME} brief [run] (--check)      the editorial brief: reader, purpose, claims to keep, what may be public, next action
+  ${KIT_NAME} post [run] --to threads    put the draft in the editor in your browser (a draft; add --publish to post it)
+  ${KIT_NAME} voice <your transcripts...> --out voice.md   a voice sheet from your own words
+  ${KIT_NAME} research "topic" [links or files...]   sources with dates + a fact sheet (research add | research check)
+  ${KIT_NAME} trends "words" ["more words"]           what people search and post now, with sources and dates
+  ${KIT_NAME} plan [run] (--score)        titles and first lines to choose from, scored
+  ${KIT_NAME} story "7살, 공룡, 잠자리 동화" --age 7   a picture book: story.md -> book.html, pages, PDF
+  ${KIT_NAME} humanize <file> [--after rewrite.md]  what sounds like an AI; with --after, checks numbers, quotes, names and up/down words were kept
+  ${KIT_NAME} check [run] --trace         where every number in your posts comes from (numbers, quotes and up/down words; not a meaning check)
+  ${KIT_NAME} motion [run] --from threads (--render)   a motion graphics video from the post, made by connect-ai-motion
+  ${KIT_NAME} engines                    our other AI agents it works with, found or not
+  ${KIT_NAME} install-skill              add the agent skill (Claude Code, Codex, Antigravity, Cursor)
+  ${KIT_NAME} platforms | themes | doctor
 
   sources   a video (its .srt next to it, or --srt), .srt / .vtt / .txt / .md, a YouTube link (needs yt-dlp), or your own page's link
   start     --for threads,naver,x,linkedin,instagram,tistory,brunch | all | all,newsletter     --voice voice.md
@@ -130,7 +132,7 @@ async function main() {
       summary(r);
       openFile(path.join(r.runDir, 'index.html'));
       log('');
-      log(`  Next: npx ${KIT_NAME} start <your video> --srt <its subtitles .srt> --for threads,naver,x   then let your agent write (install-skill)`);
+      log(`  Next: ${RUN} start <your video> --srt <its subtitles .srt> --for threads,naver,x   then let your agent write (install-skill)`);
       return;
     }
     case 'start': {
@@ -145,7 +147,7 @@ async function main() {
       if (s.frameList.length) log(`  frames   ${q(path.join(s.runDir, 'source', 'frames.jpg'))}   (${s.frameList.length} sharp frames with their times)`);
       for (const k of s.keys) log(`  write    ${q(path.join(s.runDir, k, 'post.md'))}`);
       log('');
-      log(`  Next: npx ${KIT_NAME} brief ${show(s.runDir)} (reader, purpose, next action), your agent writes each post.md from the brief (or: npx ${KIT_NAME} write --writer "claude -p"), then  npx ${KIT_NAME} build ${show(s.runDir)}`);
+      log(`  Next: ${RUN} brief ${show(s.runDir)} (reader, purpose, next action), your agent writes each post.md from the brief (or: ${RUN} write --writer "claude -p"), then  ${RUN} build ${show(s.runDir)}`);
       return;
     }
     case 'write': {
@@ -159,7 +161,7 @@ async function main() {
       const {writeWithCommand} = await import('../lib/writer.mjs');
       const run = JSON.parse(fs.readFileSync(path.join(runDir, 'run.json'), 'utf8'));
       const wrote = writeWithCommand(runDir, run.platforms, command, {overwrite: flag('overwrite'), passEnv: settings.writer?.passEnv || [], log});
-      log(`  wrote ${wrote.join(', ') || 'nothing new'}. Next: npx ${KIT_NAME} build ${show(runDir)}`);
+      log(`  wrote ${wrote.join(', ') || 'nothing new'}. Next: ${RUN} build ${show(runDir)}`);
       return;
     }
     case 'build': {
@@ -256,7 +258,7 @@ async function main() {
         log(`  ${r.facts.length - bad.length}/${r.facts.length} facts trace to their source, ${r.sources.length} sources (${r.sources.filter((x) => x.used).length} used)`);
         for (const f of bad) for (const p of f.problems) log(`  FIX ${f.text.slice(0, 50)}...  ${p}`);
         log(`  fact sheet ${path.join(dir, 'research.html')}`);
-        if (!bad.length && r.facts.length) log(dimmed(`  Next: npx ${KIT_NAME} start ${show(dir)} --for naver,threads,newsletter`));
+        if (!bad.length && r.facts.length) log(dimmed(`  Next: ${RUN} start ${show(dir)} --for naver,threads,newsletter`));
         if (bad.length || !r.facts.length) process.exitCode = 2;
         openFile(path.join(dir, 'research.html'));
         return;
@@ -359,7 +361,7 @@ async function main() {
       const r = S.startStory({idea, age: Number(opt('age', '6')), pages: opt('pages'), lang: opt('lang', 'ko'), out: opt('out', 'out'), title: opt('title')});
       log(`  story    ${r.file}`);
       log(`  brief    ${path.join(r.dir, 'brief.md')}`);
-      log(`  Next: your agent writes story.md page by page (one [scene: ...] line each), then  npx ${KIT_NAME} build ${show(r.dir)}`);
+      log(`  Next: your agent writes story.md page by page (one [scene: ...] line each), then  ${RUN} build ${show(r.dir)}`);
       return;
     }
     case 'humanize': {
@@ -387,7 +389,7 @@ async function main() {
     case 'voice': {
       hello();
       const files = pos.slice(1);
-      if (!files.length) throw new Error('Give your own transcripts: npx connect-ai-writer voice live1.srt lecture2.srt --out voice.md');
+      if (!files.length) throw new Error('Give your own transcripts: npx --allow-git=root github:wonseokjung/connect-ai-writer voice live1.srt lecture2.srt --out voice.md');
       const {loadConfig} = await import('../lib/config.mjs');
       const {buildVoice} = await import('../lib/voice.mjs');
       const {analysis, markdown} = buildVoice(files, {banned: loadConfig(process.cwd()).banned, name: opt('name', 'you')});

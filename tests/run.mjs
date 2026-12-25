@@ -213,7 +213,7 @@ const rulesOf = (F, level = 'fail') => F.filter((f) => f.level === level).map((f
   assert.ok(fs.existsSync(marker.bin) && fs.existsSync(path.join(rtDir, 'lib', 'run.mjs')) && fs.existsSync(path.join(rtDir, 'package-lock.json')));
   assert.equal(npmCalls.length, 1, 'npm ci once; the second install reuses it');
   assert.match(npmCalls[0][0], /^ci --omit=dev/); assert.equal(npmCalls[0][1], rtDir);
-  assert.match(marker.fallback, /^npx github:wonseokjung\/connect-ai-writer#(v\d|[0-9a-f]{40})/);
+  assert.match(marker.fallback, /^npx --allow-git=root github:wonseokjung\/connect-ai-writer#(v\d|[0-9a-f]{40})/);
   const skillMd = fs.readFileSync(path.join(dest, 'SKILL.md'), 'utf8');
   assert.ok(skillMd.includes(JSON.stringify(marker.bin)), 'SKILL.md names the full bin path');
   assert.ok(fs.existsSync(path.join(dest, 'NOTICE.md')), 'NOTICE travels with the skill');
@@ -322,6 +322,34 @@ else {
   const f = await bestFrame(clip, 2, path.join(tmp, 'f.jpg'));
   assert.ok(fs.existsSync(f.file) && f.tried >= 5 && f.t >= 0.5 && f.t <= 3.5);
   ok('frames: tries several moments around the time and keeps the sharpest');
+}
+
+// every command we print can be typed: GitHub, open to npm 12, never the npm name nobody published
+{
+  const read = (d) => fs.readdirSync(path.join(KIT, d), {recursive: true}).filter((f) => /\.(md|mjs)$/.test(f)).map((f) => path.join(d, f));
+  for (const f of ['README.md', 'README.ko.md', ...['bin', 'lib', 'skill', 'docs'].flatMap(read)]) if (fs.existsSync(path.join(KIT, f)))
+    assert.ok(!/npx (connect-ai-writer|\$\{KIT_NAME\}|github:)/.test(fs.readFileSync(path.join(KIT, f), 'utf8')), f);
+  const help = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'help'], {encoding: 'utf8'});
+  assert.match(help.stdout, /means: npx --allow-git=root github:wonseokjung\/connect-ai-writer/);
+  ok('every printed command is the GitHub one, open to npm 12');
+}
+// Windows: PATH is searched for eldo.exe / eldo.cmd, a .cmd path with a space is quoted
+{
+  const {windowsFind} = await imp('lib/browser.mjs');
+  const dir = 'C:\\Users\\홍 길동\\AppData\\Roaming\\npm';
+  const have = new Set([`${dir}\\eldo`, `${dir}\\eldo.cmd`]);
+  assert.deepEqual(windowsFind('eldo', {Path: `C:\\Windows;${dir}`}, (p) => have.has(p)), {file: `"${dir}\\eldo.cmd"`, args: [], shell: true, path: `${dir}\\eldo.cmd`});
+  ok('Windows: eldo.cmd is found on PATH and quoted');
+}
+// Korean from the browser survives being cut into pieces
+{
+  const slow = path.join(tmp, 'slow.mjs');
+  fs.writeFileSync(slow, "const b = Buffer.from('__CAIW_RESULT__' + JSON.stringify({ok: '가나다'}) + '\\n'); process.stdin.resume(); process.stdin.on('end', () => { process.stdout.write(b.subarray(0, 23)); setTimeout(() => process.stdout.write(b.subarray(23)), 150); });\n");
+  process.env.CONNECT_AI_CAB = slow;
+  const r = await EGO.run(EGO.wrap('done(1)', {}, {browser: 'cab'}));
+  delete process.env.CONNECT_AI_CAB;
+  assert.equal(r.ok, '가나다');
+  ok('Korean from the browser stays whole when it arrives in pieces');
 }
 
 fs.rmSync(tmp, {recursive: true, force: true});

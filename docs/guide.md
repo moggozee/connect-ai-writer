@@ -71,7 +71,7 @@ They run without a shell: the command is split into words once, `{out}`, `{w}`, 
 
 ## Where the kit lives
 
-`install-skill` copies the kit to `~/.connect-ai/connect-ai-writer/<version>/` and runs `npm ci --omit=dev` there, so the skill keeps working when npm cleans its npx cache. `SKILL.md` and `.connect-ai-writer.json` in your agent's skills folder name that full path, plus a pinned `npx github:wonseokjung/connect-ai-writer#<commit>` line if the folder is ever gone. `--no-runtime` skips the copy.
+`install-skill` copies the kit to `~/.connect-ai/connect-ai-writer/<version>/` and runs `npm ci --omit=dev` there, so the skill keeps working when npm cleans its npx cache. `SKILL.md` and `.connect-ai-writer.json` in your agent's skills folder name that full path, plus a pinned `npx --allow-git=root github:wonseokjung/connect-ai-writer#<commit>` line if the folder is ever gone. `--no-runtime` skips the copy.
 
 ## Check rules (rules.json)
 

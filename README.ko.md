@@ -12,12 +12,12 @@
 [![한 문장 넣으면 트렌드, 리서치, 블로그, 그림, 동화, 모션그래픽까지. 전부 실제로 돌린 결과예요](docs/hero_v02.webp)](https://wonseokjung.github.io/connect-ai-writer/)
 
 ```bash
-npx github:wonseokjung/connect-ai-writer install-skill
+npx --allow-git=root github:wonseokjung/connect-ai-writer install-skill
 ```
 
 설치는 이렇게 해요. 에이전트(Claude Code, Codex, Antigravity, Cursor) 채팅창에 위 한 줄을 그대로 붙여 넣고 설치해 달라고 하세요. 다 되면 새 채팅을 하나 여시고 이렇게 말해 보세요. "요즘 뜨는 주제로 네이버 블로그 글 써 줘." 처음이시면 [교재](https://wonseokjung.github.io/connect-ai-writer/textbook/)에 복사해서 쓰는 프롬프트를 순서대로 넣어 놨어요.
 
-직접 깔아야 하는 건 [Node.js](https://nodejs.org) 20.19 이상이랑 코딩 에이전트뿐이에요. 터미널(명령어 치는 검은 창)은 몰라도 돼요, 에이전트가 대신 쳐 주거든요. 유료 API 키(돈 내고 받는 서비스 열쇠)도 필요 없어요.
+직접 깔아야 하는 건 [Node.js](https://nodejs.org) 20.19 이상, [Git](https://git-scm.com), 그리고 코딩 에이전트뿐이에요. 터미널(명령어 치는 검은 창)은 몰라도 돼요, 에이전트가 대신 쳐 주거든요. 유료 API 키(돈 내고 받는 서비스 열쇠)도 필요 없어요.
 
 <p align="center">
   <img src="skill/assets/scholar/greet.gif" width="68" alt="집현전 글쓰기 학사 · 인사">&nbsp;
@@ -85,7 +85,7 @@ v0.1은 제목이 길어서 검색 결과에서 잘리고, 어떤 검색어를 �
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트 팀 (14) · ELDO 브라우저
 
-AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx github:wonseokjung/eldo`).
+AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO 브라우저 · 통합 허브</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">AI 에이전트가 일하는 무료 브라우저(macOS 공증 · Windows). 로그인은 한 번, 실행은 AI 에이전트가 맡고 결제와 인증은 대표님께 넘겨요.</td></tr>
@@ -108,7 +108,7 @@ AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에�
 
 ---
 
-명령이랑 옵션은 [docs/guide.ko.md](docs/guide.ko.md)에 다 정리해 뒀어요. 계정 없이 먼저 보고 싶으시면 `npx github:wonseokjung/connect-ai-writer demo` 해 보세요. 크롬이 없어도 글이랑 미리보기는 다 나와요.
+명령이랑 옵션은 [docs/guide.ko.md](docs/guide.ko.md)에 다 정리해 뒀어요. 계정 없이 먼저 보고 싶으시면 `npx --allow-git=root github:wonseokjung/connect-ai-writer demo` 해 보세요. 크롬이 없어도 글이랑 미리보기는 다 나와요.
 
 라이선스는 MIT + Commons Clause예요. 코드는 다 공개돼 있는데(소스 공개), 판매는 안 되는 라이선스거든요. 내 사업, 내 채널에 마음껏 쓰고 고치고 나눠도 돼요. 이걸로 쓴 글도 다 여러분들 거예요. 안 되는 건 하나예요. 이 도구 자체를 돈 받고 팔거나, 값어치가 전부 또는 거의 이 도구에서 나오는 유료 서비스나 강의를 만들어서 파는 거요. 자세한 건 LICENSE를 보세요. 같이 깔리는 패키지, 가져다 쓰는 프로그램, 방법을 배워 온 오픈소스는 [NOTICE.md](NOTICE.md)에 다 정리해 뒀어요.
 
