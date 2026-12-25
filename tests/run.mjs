@@ -341,6 +341,17 @@ else {
   assert.deepEqual(windowsFind('eldo', {Path: `C:\\Windows;${dir}`}, (p) => have.has(p)), {file: `"${dir}\\eldo.cmd"`, args: [], shell: true, path: `${dir}\\eldo.cmd`});
   ok('Windows: eldo.cmd is found on PATH and quoted');
 }
+// asking for the same words again the same day keeps the ideas you wrote
+{
+  const {writeTrends} = await imp('lib/trends.mjs');
+  const t = {made: '2026-12-25T00:00:00Z', geo: 'KR', lang: 'ko', seeds: ['커피'], signals: [], notes: []};
+  await writeTrends(t, {out: path.join(tmp, 'trends')});
+  const f = path.join(tmp, 'trends', fs.readdirSync(path.join(tmp, 'trends'))[0], 'ideas.md');
+  fs.writeFileSync(f, 'my ideas');
+  await writeTrends(t, {out: path.join(tmp, 'trends')});
+  assert.equal(fs.readFileSync(f, 'utf8'), 'my ideas');
+  ok('trends: ideas.md you wrote is kept');
+}
 // Korean from the browser survives being cut into pieces
 {
   const slow = path.join(tmp, 'slow.mjs');
